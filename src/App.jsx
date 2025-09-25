@@ -27,15 +27,12 @@ function App() {
       .from("Usuarios")
       .insert([newUserData])
       .single();
-      
     if (error) {
       console.log("Error adding user: ", error);
     } else {
-      setUsers((prev) => [...prev, data]);
       setNewUserData({ name: '', firebase_uid: '', email: '', rol: '', config_dashboard_id: null });
+      fetchUsers();
     }
-
-    fetchUsers();
   };
 
   const startEditUser = (user) => {
